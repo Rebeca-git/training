@@ -1,0 +1,124 @@
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices.WindowsRuntime;
+using System.Threading.Tasks;
+using Windows.Foundation;
+using Windows.Foundation.Collections;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Controls.Primitives;
+using Windows.UI.Xaml.Data;
+using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Media;
+using Windows.UI.Xaml.Navigation;
+
+// The Blank Page item template is documented at https://go.microsoft.com/fwlink/?LinkId=402352&clcid=0x409
+
+namespace Hospital_StaffTainingSystem_RebecaJoseph
+{
+    /// <summary>
+    /// An empty page that can be used on its own or navigated to within a Frame.
+    /// </summary>
+    public sealed partial class MainPage : Page
+    {
+        string cs = @"Data Source=DESKTOP-JMR591K\SQLEXPRESS;Initial Catalog=Rebeca_Joseph_BHKHospital;User ID=Rebeca;Password=4444;Encrypt=False";
+        public MainPage()
+        {
+            this.InitializeComponent();
+        }
+
+        private async void Button_Click(object sender, RoutedEventArgs e)
+        {
+            
+            // 1. Validation
+            if (string.IsNullOrEmpty(txt_email.Text) || string.IsNullOrEmpty(txt_password.Password))
+            {
+                await showmessage("Please enter both email and password.");
+                return;
+            }
+
+            if (txt_role.SelectedItem == null)
+            {
+                await showmessage("Please select your role.");
+                return;
+            }
+
+            // Get the actual string value (e.g., "Administrator" or "Doctor")
+            var roleItem = txt_role.SelectedItem as ComboBoxItem;
+            string selectedRole = roleItem?.Content?.ToString();
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(cs))
+                {
+                    await con.OpenAsync();
+
+                    // One query to rule them all
+                    string query = "SELECT Role FROM BHKHospital WHERE Role=@role AND Email=@email AND Password=@password";
+
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        // CRITICAL FIX: Pass 'selectedRole' (the string), NOT the UI control
+                        cmd.Parameters.AddWithValue("@role", selectedRole);
+                        cmd.Parameters.AddWithValue("@email", txt_email.Text);
+                        cmd.Parameters.AddWithValue("@password", txt_password.Password);
+
+                        using (SqlDataReader reader = await cmd.ExecuteReaderAsync())
+                        {
+                            if (reader.Read())
+                            {
+                                // 2. Navigation Logic based on the role
+                                if (selectedRole == "Administrator")
+                                {
+                                    Frame.Navigate(typeof(Admin_Dashboard_Rebeca));
+                                }
+                                else if (selectedRole == "Doctor")
+                                {
+                                    Frame.Navigate(typeof(Nurse_Interface)); // Or Doctor_Interface if you have one
+                                }
+                                else if (selectedRole == "Nurse")
+                                {
+                                    Frame.Navigate(typeof(Nurse_Interface)); // Or Doctor_Interface if you have one
+                                }
+
+                                await new Windows.UI.Popups.MessageDialog("Login Successful").ShowAsync();
+                            }
+                            else
+                            {
+                                await new Windows.UI.Popups.MessageDialog("Invalid email, password, or role.").ShowAsync();
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                await showmessage("Database Error: " + ex.Message);
+            }
+        }
+
+
+
+        private async Task showmessage(string v)
+        {
+            ContentDialog contentDialog = GetContentDialog();
+            await contentDialog.ShowAsync();
+
+            ContentDialog GetContentDialog()
+            {
+                return new ContentDialog()
+                {
+                    Title = "NOTIFICATION",
+                    Content = v,
+                    CloseButtonText = "OK",
+                };
+            }
+        }
+    }
+
+  }
+    
+
