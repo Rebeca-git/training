@@ -1,0 +1,56 @@
+<Page
+    x:Class="QuizApplication_Rebeca.Login"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:QuizApplication_Rebeca"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Background="BurlyWood">
+        <StackPanel Background="White"
+                    Height="600"
+                    Width="600"
+                    CornerRadius="20"
+                    BorderBrush="Black"
+                    BorderThickness="3">
+            
+            <TextBlock Text="Login"
+                       FontSize="40"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="0,30,0,20"/>
+
+            <TextBlock Text="Username"
+                       FontSize="28"
+                       Margin="20,10,0,5"/>
+            
+            <TextBox x:Name="txt_username"
+                     PlaceholderText="Enter Username"
+                    Width="550"/>
+
+            <TextBlock Text="Password"
+                       FontSize="28"
+                       Margin="20,50,0,5"/>
+
+            <PasswordBox x:Name="txt_Password"
+                         PlaceholderText="Enter Password"
+                         Width="550"/>
+            
+            <Button Content="Login"
+                    Foreground="Black"
+                    FontSize="30"
+                    FontWeight="Bold"
+                    Background="BurlyWood"
+                    Width="200"
+                    Height="50"
+                    Margin="0,80,0,0"
+                    HorizontalAlignment="Center"
+                    Click="LoginButton_Click"/>
+
+
+        </StackPanel>
+
+    </Grid>
+</Page>
