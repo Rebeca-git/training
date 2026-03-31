@@ -1,0 +1,16 @@
+Create Database QuizApp_RebecaJoseph
+
+use QuizApp_RebecaJoseph
+
+Create Table QuizApp_LoginDB(
+Student_id int primary key identity (100,1),
+Student_Name varchar (100) not null,
+Student_Password varchar(4) not null
+);
+
+select*from QuizApp_LoginDB;
+
+insert into QuizApp_LoginDB values
+('DSE','123'),
+('DNCS','456');
+ 
